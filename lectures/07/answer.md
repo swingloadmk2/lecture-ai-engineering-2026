@@ -37,7 +37,8 @@ Using model: us.amazon.nova-lite-v1:0
  Bedrock response: {"output": {"message": {"content": [{"text": "東京スカイツリーは、2012年6月から正式名称が「東京スカイツリー」となり、公式ウェブサイトによると、東京スカイツリーの総高さは634メートルです。\nこれは日本で一番高い塔である東京スカイツリーは、海外の測定法に合わせて地上高を計算すると、アンテナを含めて634メートルの高さになります。\n\n参考：https://www.tokyo-skytree.jp/info/news/2023/02475.php"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 10, "outputTokens": 122, "totalTokens": 132, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
 REPORT RequestId: f8b08031-17ad-47a6-81d4-45979ea11243       Duration: 6059.64 ms    Billed Duration: 6365 ms        Memory Size: 128 MB     Max Memory Used: 92 MB  Init Duration: 304.52 ms
   
-  
+  ◆公開範囲
+  　ID、めーるあどれすを登録した自分のみ
 　◆構成
 　　Cloud Front
   　S3:aws_s3_bucket.website,aws_s3_bucket_cors_configuration.website,aws_s3_bucket_policy.website,aws_s3_bucket_public_access_block.website,aws_s3_object.config_js,aws_s3_object.frontend,aws_s3_object.frontend
@@ -45,6 +46,10 @@ REPORT RequestId: f8b08031-17ad-47a6-81d4-45979ea11243       Duration: 6059.64 m
    Cognito:aws_cognito_user_pool.chatbot,aws_cognito_user_pool_client.chatbot
    Lambda:aws_lambda_function.chat
    Bedrock
+  ◆月額試算
+  　今回なげたような簡単な質問を一人あたり1日１０回、３０日間、１００人で使ったと仮定する（３００００問）
+   １回で入力１０トークン、出力１２２トークン。１Mトークンあたり入力が0.3$,出力が2.5＄なので、合計は9.24$
+  
    
 - AI ツールを使った箇所と、自分で確かめた範囲：
   AIツール使ってない
